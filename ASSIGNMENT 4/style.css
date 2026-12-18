@@ -1,0 +1,164 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #212529;
+}
+
+.navbar-brand {
+    letter-spacing: 0.3px;
+}
+
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)),
+        url("https://images.unsplash.com/photo-1562774053-701939374585");
+    background-size: cover;
+    background-position: center;
+    padding: 120px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+.page-header {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    color: #ffffff;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.course-card,
+.info-card {
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover,
+.info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+.admission-section,
+.bg-light-section {
+    background-color: #f4f6f9;
+}
+
+.stat-box {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 25px 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-box h3 {
+    color: #0d6efd;
+    font-weight: bold;
+    font-size: 32px;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+footer a {
+    color: #adb5bd;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Auth Pages (Login & Register) */
+body.auth-body {
+    background-color: #eee9ff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+}
+
+.form-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #4b287d;
+    font-weight: bold;
+}
+
+.form-card .form-control {
+    padding: 11px;
+}
+
+.btn-purple {
+    background-color: #7545bd;
+    color: #ffffff;
+    width: 100%;
+    padding: 11px;
+    border: none;
+    font-weight: 600;
+}
+
+.btn-purple:hover {
+    background-color: #5d329c;
+    color: #ffffff;
+}
+
+.form-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-link a {
+    color: #7545bd;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.form-link a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 80px 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+    }
+}
