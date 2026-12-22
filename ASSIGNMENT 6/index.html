@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 6 - Counter & To-Do List</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f0f4f8;
+      color: #1f2937;
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 24px;
+      color: #111827;
+    }
+
+    .counter-display {
+      background-color: #e5e7eb;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 24px;
+      transition: color 0.2s ease;
+    }
+
+    .counter-display.positive {
+      color: #15803d;
+    }
+
+    .counter-display.negative {
+      color: #b91c1c;
+    }
+
+    .counter-display.zero {
+      color: #000000;
+    }
+
+    .counter-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-decrement {
+      background-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-increment {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-reset {
+      background-color: #4b5563;
+      color: #ffffff;
+    }
+
+    .todo-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .todo-input {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .todo-input:focus {
+      border-color: #6d28d9;
+    }
+
+    .btn-add {
+      background-color: #6d28d9;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .todo-stats {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .stat-total {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .stat-completed {
+      background-color: #f0fdf4;
+      color: #15803d;
+    }
+
+    .todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background-color: #f9fafb;
+      gap: 12px;
+    }
+
+    .todo-item.completed {
+      background-color: #ecfdf5;
+      border-color: #bbf7d0;
+    }
+
+    .todo-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .todo-checkbox {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #2563eb;
+    }
+
+    .todo-text {
+      font-size: 1rem;
+      word-break: break-word;
+    }
+
+    .todo-item.completed .todo-text {
+      text-decoration: line-through;
+      color: #6b7280;
+    }
+
+    .btn-delete {
+      background-color: #dc2626;
+      color: #ffffff;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <section class="card">
+    <h1>Counter Application</h1>
+    <div id="counterDisplay" class="counter-display zero">0</div>
+    <div class="counter-buttons">
+      <button id="decrementBtn" class="btn-decrement" type="button">- Decrement</button>
+      <button id="incrementBtn" class="btn-increment" type="button">+ Increment</button>
+      <button id="resetBtn" class="btn-reset" type="button">Reset</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h1>To-Do List</h1>
+    <form id="todoForm" class="todo-form">
+      <input id="todoInput" class="todo-input" type="text" placeholder="Enter a task...">
+      <button class="btn-add" type="submit">+ Add Task</button>
+    </form>
+    <div class="todo-stats">
+      <div class="stat-box stat-total">Total Tasks: <span id="totalTasks">0</span></div>
+      <div class="stat-box stat-completed">Completed: <span id="completedTasks">0</span></div>
+    </div>
+    <ul id="todoList" class="todo-list"></ul>
+  </section>
+
+  <script>
+    let count = 0;
+    const counterDisplay = document.getElementById("counterDisplay");
+    const incrementBtn = document.getElementById("incrementBtn");
+    const decrementBtn = document.getElementById("decrementBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function updateCounter() {
+      counterDisplay.textContent = count;
+      counterDisplay.classList.remove("positive", "negative", "zero");
+      if (count > 0) {
+        counterDisplay.classList.add("positive");
+      } else if (count < 0) {
+        counterDisplay.classList.add("negative");
+      } else {
+        counterDisplay.classList.add("zero");
+      }
+    }
+
+    incrementBtn.addEventListener("click", () => {
+      count++;
+      updateCounter();
+    });
+
+    decrementBtn.addEventListener("click", () => {
+      count--;
+      updateCounter();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      count = 0;
+      updateCounter();
+    });
+
+    const todoForm = document.getElementById("todoForm");
+    const todoInput = document.getElementById("todoInput");
+    const todoList = document.getElementById("todoList");
+    const totalTasksEl = document.getElementById("totalTasks");
+    const completedTasksEl = document.getElementById("completedTasks");
+
+    function updateStats() {
+      const items = todoList.querySelectorAll(".todo-item");
+      const completed = todoList.querySelectorAll(".todo-item.completed");
+      totalTasksEl.textContent = items.length;
+      completedTasksEl.textContent = completed.length;
+    }
+
+    function createTaskElement(taskText) {
+      const li = document.createElement("li");
+      li.className = "todo-item";
+
+      const left = document.createElement("div");
+      left.className = "todo-left";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "todo-checkbox";
+
+      const span = document.createElement("span");
+      span.className = "todo-text";
+      span.textContent = taskText;
+
+      checkbox.addEventListener("change", () => {
+        li.classList.toggle("completed", checkbox.checked);
+        updateStats();
+      });
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "btn-delete";
+      deleteBtn.textContent = "Delete";
+      deleteBtn.addEventListener("click", () => {
+        li.remove();
+        updateStats();
+      });
+
+      left.appendChild(checkbox);
+      left.appendChild(span);
+      li.appendChild(left);
+      li.appendChild(deleteBtn);
+
+      return li;
+    }
+
+    todoForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = todoInput.value.trim();
+      if (!text) {
+        return;
+      }
+      const taskItem = createTaskElement(text);
+      todoList.appendChild(taskItem);
+      todoInput.value = "";
+      todoInput.focus();
+      updateStats();
+    });
+  </script>
+</body>
+</html>
