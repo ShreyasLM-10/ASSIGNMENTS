@@ -1,0 +1,43 @@
+Course Management System - Setup & Implementation Steps
+=======================================================
+
+1. Initialize the Project
+   - Open a terminal in your project folder (ASSIGNMENT 7).
+   - Run: npm init -y
+
+2. Install Dependencies
+   - Run: npm install mysql2 dotenv
+
+3. Create the .env File
+   - Create a file named ".env" in the root folder.
+   - Add your database credentials:
+     DB_HOST=localhost
+     DB_USER=root
+     DB_PASSWORD=your_password
+     DB_NAME=course_management
+
+4. Create .gitignore
+   - Create a file named ".gitignore" in the root folder.
+   - Add:
+     node_modules/
+     .env
+
+5. Set Up the Database
+   - Make sure MySQL is running.
+   - Create the database "course_management" and the three tables:
+     users, courses, and modules.
+
+6. Create the Database Connection File (db.js)
+   - Load dotenv at the top: require("dotenv").config();
+   - Create and export the mysql2/promise pool using process.env variables.
+
+7. Create the Module Files
+   - users.js   -> implement and export all 7 user functions
+   - courses.js -> implement and export all 7 course functions
+   - modules.js -> implement and export all 7 module functions
+
+8. Test Your Functions
+   - Create an index.js (or test.js) file.
+   - Import the functions from users.js, courses.js, and modules.js.
+   - Call each function inside an async function and log the results.
+   - Run: node index.js
